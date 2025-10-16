@@ -18,6 +18,7 @@
           crossorigin=""
   ></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link href="https://cdn.webdatarocks.com/latest/webdatarocks.min.css" rel="stylesheet" />
   <title>Web project</title>
 </head>
 
@@ -215,6 +216,15 @@
       </select>
 
       <canvas id="acquisitions"></canvas>
+    </div>
+    
+    <div id="webdatarocks-section" hidden>
+      <div class="webdatarocks-controls">
+        <button id="full-report-btn" class="btn-small">Full Report</button>
+        <button id="country-report-btn" class="btn-small">Country Report</button>
+        <button id="flat-table-btn" class="btn-small">Flat Table</button>
+      </div>
+      <div id="webdatarocks-container"></div>
     </div>
   </section>
 

@@ -8,6 +8,7 @@ import { setUpSearch } from './setUpSearch';
 import { setUpSorting } from './setUpSorting';
 import { setUpChart } from './setUpChart';
 import { setUpStatistics } from './setUpStatistics';
+import { setUpWebDataRocks } from './setUpWebDataRocks';
 require('../css/app.css');
 
 document.addEventListener('DOMContentLoaded', async () => {
@@ -24,6 +25,7 @@ export function initializeUI(): void {
   setUpStatistics();
   setUpSorting();
   setUpChart();
+  setUpWebDataRocks();
   setUpFilters();
   setUpSearch();
 }

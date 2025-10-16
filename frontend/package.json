@@ -45,6 +45,7 @@
     "webpack-dev-server": "^3.11.0"
   },
   "dependencies": {
+    "@webdatarocks/webdatarocks": "^1.4.21",
     "chart.js": "^4.4.4",
     "dayjs": "^1.11.13",
     "i18n-iso-countries": "^7.12.0",
