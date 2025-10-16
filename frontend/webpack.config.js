@@ -76,6 +76,16 @@ const CONFIG = {
         use: 'ts-loader',
       },
       {
+        test: /\.js$/,
+        include: [path.resolve(__dirname, 'node_modules/chart.js')],
+        use: {
+          loader: 'babel-loader',
+          options: {
+            presets: ['@babel/preset-env']
+          }
+        }
+      },
+      {
         test: /\.(css|scss)$/i,
         use: [
           {

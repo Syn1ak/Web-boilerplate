@@ -1,5 +1,6 @@
 import { GlobalService } from '../service/service';
 import { StoredUser } from '../types/FormattedUser';
+import * as L from 'leaflet';
 
 export function setInfoPopupContent(user: StoredUser): void {
 	const currentFavoriteStatus = user.favorite;
@@ -22,6 +23,14 @@ export function setInfoPopupContent(user: StoredUser): void {
 				}
 			});
 		}
+		
+		// Очищаємо карту при закритті попапу
+		const mapElement = document.getElementById('map');
+		if (mapElement && (mapElement as any).leafletMap) {
+			(mapElement as any).leafletMap.remove();
+			(mapElement as any).leafletMap = null;
+		}
+		
 		closeTeacherInfoPopupBtn.removeEventListener('click', hideTeacherInfoPopup);
 		teacherInfoPopup.close();
 	}
@@ -38,7 +47,7 @@ export function setInfoPopupContent(user: StoredUser): void {
 	const contactInfo = document.createElement('div');
 	contactInfo.classList.add('teacher-info-contact-details');
 	contactInfo.innerHTML = `
-		<img src="${user.picture_large ?? './images/verstappen.png'}" alt="Teacher photo" />
+		<img src="${user.picture_large ?? './images/patrick.png'}" alt="Teacher photo" />
 		<article>
 			<div class="headline">
 				<h2>${user.full_name}</h2>
@@ -59,14 +68,23 @@ export function setInfoPopupContent(user: StoredUser): void {
 
 	const mapLink = document.createElement('a');
 	mapLink.classList.add('teacher-info-toggle-map');
-	mapLink.href = user.coordinates
-		? `https://www.google.com/maps/search/?api=1&query=${user.coordinates.latitude},${user.coordinates.longitude}`
-		: '#';
 	mapLink.innerText = 'Toggle map';
+	const mapElement = document.createElement('div');
+	mapElement.id = 'map';
+	mapElement.classList.add('hidden');
+	mapElement.classList.add('map');
+
+	mapLink.addEventListener('click', () => toggleMap(user));
 
 	container.appendChild(contactInfo);
 	container.appendChild(note);
 	container.appendChild(mapLink);
+	container.appendChild(mapElement);
+
+	// Ініціалізуємо карту тільки після того, як елемент буде додано до DOM
+	setTimeout(() => {
+		initializeMap(user);
+	}, 100);
 
 	const favoriteButton = document.getElementById('favorite-button') as HTMLImageElement;
 	favoriteButton?.addEventListener('click', () => {
@@ -116,4 +134,54 @@ function handlePopupOpen(event: Event) {
 		const id = teacherCard.id.includes('favorite') ? teacherCard.id.slice(9) : teacherCard.id;
 		showTeacherInfoPopup(id);
 	}
+}
+
+function initializeMap(user: StoredUser) {
+	const mapElement = document.getElementById('map');
+	if (!mapElement) {
+		console.error('Map element not found');
+		return;
+	}
+	if ((mapElement as any)._leaflet_id) return;
+
+	const coords: [number, number] = [
+		Number(user.coordinates?.latitude) || 50.4645, 
+		Number(user.coordinates?.longitude) || 30.519394197007927
+	];
+
+	try {
+		const map = L.map('map').setView(coords, 13);
+		
+		L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+			maxZoom: 19,
+			attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+		}).addTo(map);
+		
+		L.marker(coords).addTo(map);
+
+		(mapElement as any).leafletMap = map;
+	} catch (error) {
+		console.error('Error initializing map:', error);
+	}
+}
+
+function toggleMap(user: StoredUser) {
+	const map = document.getElementById('map') as HTMLDivElement;
+	
+	if (!map) {
+		console.error('Map element not found');
+		return;
+	}
+
+	if (map.classList.contains('hidden')) {
+		if (!(map as any).leafletMap) {
+			initializeMap(user);
+		} else {
+			setTimeout(() => {
+				(map as any).leafletMap.invalidateSize();
+			}, 50);
+		}
+	}
+	
+	map.classList.toggle('hidden');
 }

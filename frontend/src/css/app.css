@@ -5,3 +5,48 @@
 @import url("./normalize.css");
 
 @import url("../scss/style.css");
+
+/* Map styles */
+.map {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    height: 320px !important;
+    width: 320px !important;
+    z-index: 1000;
+    border: 2px solid #1a9cb0;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+    transform: scaleY(1);
+    transform-origin: top;
+}
+
+.map.hidden {
+    transform: scaleY(0);
+    opacity: 0;
+}
+
+.teacher-info-details-container {
+    min-height: 400px;
+}
+
+.teacher-info-toggle-map {
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.teacher-info-toggle-map:hover {
+    color: #0d7a8a;
+}
+
+@media screen and (max-width: 620px) {
+    .map {
+        position: relative;
+        top: auto;
+        left: auto;
+        width: 100% !important;
+        height: 250px !important;
+        margin-top: 1rem;
+    }
+}

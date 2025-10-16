@@ -325,11 +325,23 @@
   font-weight: 400;
 }
 
+#statistics-section-title {
+  cursor: pointer;
+}
+
 .statistics-table {
   border-collapse: collapse;
   width: 100%;
   margin-bottom: 35px;
   transition: 0.2s;
+}
+
+canvas {
+  margin-top: 1rem;
+  margin-left: auto;
+  margin-right: auto;
+  min-height: 500px;
+  min-width: 500px;
 }
 
 .statistics-table th {
@@ -581,6 +593,7 @@ dialog {
 .teacher-info-details-container {
   display: flex;
   flex-direction: column;
+  position: relative;
   gap: 1rem;
   padding: 20px;
   text-align: start;
@@ -620,6 +633,7 @@ dialog {
 .teacher-info-contact-details article a {
   color: #1a9cb0;
   text-decoration: none;
+  cursor: pointer;
 }
 
 .headline {
@@ -645,6 +659,9 @@ dialog {
   color: #1a9cb0;
   text-decoration-style: dashed;
   text-underline-offset: 4px;
+  -webkit-text-decoration: dashed;
+  text-decoration: dashed;
+  cursor: pointer;
 }
 
 @media screen and (max-width: 1200px) {

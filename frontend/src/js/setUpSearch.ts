@@ -11,6 +11,8 @@ export function applySearch() {
 	const searchInput = document.getElementById('search-field') as HTMLInputElement;
 
 	const searchValue = searchInput.value;
-	const searchResults = findUsers(GlobalService.displayedUsers, searchValue);
-	GlobalService.displayedUsers = searchResults;
+	if (searchValue.length !== 0) {
+		const searchResults = findUsers(GlobalService.displayedUsers, searchValue);
+		GlobalService.displayedUsers = searchResults;
+	}
 }

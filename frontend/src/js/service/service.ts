@@ -1,6 +1,7 @@
 import { renderTable } from '../render/renderTable';
 import { renderUsers } from '../render/renderUsers';
 import { StoredUser } from '../types/FormattedUser';
+import { getDataForChart } from '../setUpChart';
 import {applyFilters} from "../setUpFilters";
 import {applySearch} from "../setUpSearch";
 
@@ -26,6 +27,7 @@ export const GlobalService = (() => {
       console.log('Displayed users array changed!');
       renderUsers(GlobalService.displayedUsers);
       renderTable(GlobalService.displayedUsers);
+      getDataForChart();
     },
     applyRestrictions() {
       applyFilters();

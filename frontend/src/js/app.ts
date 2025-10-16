@@ -6,6 +6,8 @@ import { setUpFilters } from './setUpFilters';
 import { setUpHorizontalScroll } from './setUpHorizontalScroll';
 import { setUpSearch } from './setUpSearch';
 import { setUpSorting } from './setUpSorting';
+import { setUpChart } from './setUpChart';
+import { setUpStatistics } from './setUpStatistics';
 require('../css/app.css');
 
 document.addEventListener('DOMContentLoaded', async () => {
@@ -19,7 +21,9 @@ export function initializeUI(): void {
   handleUserInfoPopup();
   handleAddUsersPopup();
   handleLoadingMoreUsers();
-  setUpFilters();
+  setUpStatistics();
   setUpSorting();
+  setUpChart();
+  setUpFilters();
   setUpSearch();
 }

@@ -17,6 +17,26 @@ dialog {
     cursor: pointer;
 }
 
+.map {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    height: 320px !important;
+    width: 320px !important;
+    z-index: 1000;
+    border: 2px solid #1a9cb0;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+    transform: scaleY(1);
+    transform-origin: top;
+
+    &.hidden {
+        transform: scaleY(0);
+        opacity: 0;
+    }
+}
+
 /* Add Teacher Popup */
 
 .add-teacher-popup {
@@ -87,9 +107,11 @@ dialog {
 .teacher-info-details-container {
     display: flex;
     flex-direction: column;
+    position: relative;
     gap: 1rem;
     padding: 20px;
     text-align: start;
+    min-height: 400px;
 }
 
 .teacher-info-contact-details {
@@ -124,6 +146,7 @@ dialog {
         a {
             color: #1a9cb0;
             text-decoration: none;
+            cursor: pointer;
         }
     }
 }
@@ -151,6 +174,12 @@ dialog {
     color: #1a9cb0;
     text-decoration-style: dashed;
     text-underline-offset: 4px;
+    cursor: pointer;
+    transition: color 0.2s ease;
+    
+    &:hover {
+        color: #0d7a8a;
+    }
 }
 
 @media screen and (max-width: 1200px) {
@@ -172,6 +201,15 @@ dialog {
         article {
             width: 100%;
         }
+    }
+    
+    .map {
+        position: relative;
+        top: auto;
+        left: auto;
+        width: 100% !important;
+        height: 250px !important;
+        margin-top: 1rem;
     }
 }
 
